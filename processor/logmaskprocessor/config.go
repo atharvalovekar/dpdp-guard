@@ -1,11 +1,11 @@
-package dpdpguardprocessor
+package logmaskprocessor
 
 import (
 	"errors"
 	"fmt"
 
-	"github.com/atharvalovekar/dpdp-guard/detect"
-	"github.com/atharvalovekar/dpdp-guard/redact"
+	"github.com/atharvalovekar/logmask/detect"
+	"github.com/atharvalovekar/logmask/redact"
 )
 
 // Config sets how the processor replaces identifiers.

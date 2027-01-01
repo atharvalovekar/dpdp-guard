@@ -1,4 +1,4 @@
-package dpdpguardprocessor
+package logmaskprocessor
 
 import (
 	"context"
@@ -13,8 +13,8 @@ import (
 	"go.opentelemetry.io/collector/processor"
 	"go.uber.org/zap"
 
-	"github.com/atharvalovekar/dpdp-guard/detect"
-	"github.com/atharvalovekar/dpdp-guard/redact"
+	"github.com/atharvalovekar/logmask/detect"
+	"github.com/atharvalovekar/logmask/redact"
 )
 
 type guard struct {

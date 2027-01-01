@@ -7,7 +7,7 @@ import (
 	"math/rand"
 	"strings"
 
-	"github.com/atharvalovekar/dpdp-guard/detect"
+	"github.com/atharvalovekar/logmask/detect"
 )
 
 // Gen wraps a seeded random source.

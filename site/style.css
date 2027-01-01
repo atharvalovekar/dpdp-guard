@@ -1,4 +1,4 @@
-/* DPDP Guard playground. The look is an ops console on a clean page: logs run on dark
+/* LogMask playground. The look is an ops console on a clean page: logs run on dark
    "tape" panels, and every personal identifier the guard finds is covered with a coloured
    strip of masking tape, one colour per kind. All fonts are bundled (SIL OFL, fonts/OFL.txt),
    so nothing loads from outside and nothing typed here leaves the browser. */

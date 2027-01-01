@@ -3,7 +3,7 @@
 # carry made-up identifiers, and confirm that none of them reach the exporter.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-BIN=./collector/dist/otelcol-dpdp
+BIN=./collector/dist/otelcol-logmask
 [ -x "$BIN" ] || { echo "build first: builder --config collector/builder-config.yaml"; exit 1; }
 OUT=$(mktemp)
 "$BIN" --config collector/config.yaml >"$OUT" 2>&1 &

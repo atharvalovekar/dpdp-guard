@@ -10,8 +10,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/atharvalovekar/dpdp-guard/detect"
-	"github.com/atharvalovekar/dpdp-guard/synth"
+	"github.com/atharvalovekar/logmask/detect"
+	"github.com/atharvalovekar/logmask/synth"
 )
 
 type score struct {
@@ -140,10 +140,10 @@ func main() {
 	}
 	report := map[string]any{
 		"lines": *n, "seed": *seed, "planted_identifiers": planted,
-		"dpdp_guard_by_kind": guard, "dpdp_guard_total": total(guard),
+		"logmask_by_kind": guard, "logmask_total": total(guard),
 		"with_ignore_keys_awb_order_id": map[string]any{"by_kind": guardIgnore, "total": total(guardIgnore)},
 		"naive_regex_by_kind":           base,
-		"on_the_six_kinds_both_cover":   map[string]score{"dpdp_guard": total(shared), "naive_regex": total(base)},
+		"on_the_six_kinds_both_cover":   map[string]score{"logmask": total(shared), "naive_regex": total(base)},
 	}
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")

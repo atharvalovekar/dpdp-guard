@@ -1,7 +1,7 @@
-// Package dpdpguardprocessor is an OpenTelemetry Collector processor that removes
+// Package logmaskprocessor is an OpenTelemetry Collector processor that removes
 // Indian personal identifiers (Aadhaar, PAN, UPI IDs, mobile numbers and more) from
 // logs, traces and metrics before they leave the cluster.
-package dpdpguardprocessor
+package logmaskprocessor
 
 import (
 	"context"
@@ -12,7 +12,7 @@ import (
 	"go.opentelemetry.io/collector/processor/processorhelper"
 )
 
-var typeStr = component.MustNewType("dpdpguard")
+var typeStr = component.MustNewType("logmask")
 
 // NewFactory returns the processor factory.
 func NewFactory() processor.Factory {

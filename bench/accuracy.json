@@ -1,5 +1,5 @@
 {
-  "dpdp_guard_by_kind": {
+  "logmask_by_kind": {
     "aadhaar": {
       "TP": 12134,
       "FP": 2631,
@@ -71,7 +71,7 @@
       "Recall": 1
     }
   },
-  "dpdp_guard_total": {
+  "logmask_total": {
     "TP": 122186,
     "FP": 2631,
     "FN": 0,
@@ -124,7 +124,7 @@
     }
   },
   "on_the_six_kinds_both_cover": {
-    "dpdp_guard": {
+    "logmask": {
       "TP": 73314,
       "FP": 2631,
       "FN": 0,

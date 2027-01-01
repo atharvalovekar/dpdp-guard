@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/atharvalovekar/dpdp-guard/synth"
+	"github.com/atharvalovekar/logmask/synth"
 )
 
 func main() {

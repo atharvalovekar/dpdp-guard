@@ -1,9 +1,9 @@
-module github.com/atharvalovekar/dpdp-guard/processor/dpdpguardprocessor
+module github.com/atharvalovekar/logmask/processor/logmaskprocessor
 
 go 1.26.0
 
 require (
-	github.com/atharvalovekar/dpdp-guard v0.0.0
+	github.com/atharvalovekar/logmask v0.0.0
 	go.opentelemetry.io/collector/component v1.73.0
 	go.opentelemetry.io/collector/consumer v1.73.0
 	go.opentelemetry.io/collector/consumer/consumertest v0.167.0
@@ -45,4 +45,4 @@ require (
 	golang.org/x/sys v0.50.0 // indirect
 )
 
-replace github.com/atharvalovekar/dpdp-guard => ../..
+replace github.com/atharvalovekar/logmask => ../..

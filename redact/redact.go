@@ -7,7 +7,7 @@ import (
 	"encoding/hex"
 	"strings"
 
-	"github.com/atharvalovekar/dpdp-guard/detect"
+	"github.com/atharvalovekar/logmask/detect"
 )
 
 // Mode says what replaces an identifier.

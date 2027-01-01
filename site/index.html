@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DPDP Guard: mask Indian personal data in logs</title>
+<title>LogMask: mask Indian personal data in logs</title>
 <meta name="description" content="An OpenTelemetry Collector processor that finds Aadhaar, PAN, GSTIN, UPI, phone, card and bank numbers in logs, traces and metrics and masks them before they leave the server. Try it in your browser.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -11,13 +11,13 @@
 <body>
 <header class="mast">
   <div class="wrap">
-    <a class="brand" href="#top" id="top"><span class="mark" aria-hidden="true"><i></i></span><b data-name>DPDP Guard</b></a>
+    <a class="brand" href="#top" id="top"><span class="mark" aria-hidden="true"><i></i></span><b data-name>LogMask</b></a>
     <span class="sp"></span>
     <nav>
       <a href="#try">Try it</a>
       <a class="hide-sm" href="#how">How it works</a>
       <a class="hide-sm" href="#results">Results</a>
-      <a class="btn ghost sm" href="https://github.com/atharvalovekar/dpdp-guard">GitHub</a>
+      <a class="btn ghost sm" href="https://github.com/atharvalovekar/logmask">GitHub</a>
     </nav>
   </div>
 </header>
@@ -27,7 +27,7 @@
     <div>
       <div class="eyebrow">OpenTelemetry Collector processor · Go</div>
       <h1>Personal data stays on the server, <em>not in your logs</em>.</h1>
-      <p class="lead">Aadhaar numbers, PANs, UPI IDs and phone numbers end up in log lines, traces and error messages, and from there in every log tool a company pays for. <span data-name>DPDP Guard</span> sits in the Collector and masks them first, using the real checksums so order IDs and timestamps are left alone.</p>
+      <p class="lead">Aadhaar numbers, PANs, UPI IDs and phone numbers end up in log lines, traces and error messages, and from there in every log tool a company pays for. <span data-name>LogMask</span> sits in the Collector and masks them first, using the real checksums so order IDs and timestamps are left alone.</p>
       <div class="actions">
         <a class="btn" href="#try">Try it on sample logs</a>
         <a class="btn ghost" href="#config">Add it to a Collector</a>
@@ -94,7 +94,7 @@
       <table>
         <thead><tr><th>Setting</th><th class="num">Found</th><th class="num">False alarms</th><th class="num">Missed</th></tr></thead>
         <tbody>
-          <tr><td>DPDP Guard, defaults</td><td class="num">122,186</td><td class="num">2,631</td><td class="num">0</td></tr>
+          <tr><td>LogMask, defaults</td><td class="num">122,186</td><td class="num">2,631</td><td class="num">0</td></tr>
           <tr><td>With ignore keys <span class="mono">awb, order_id</span></td><td class="num">122,186</td><td class="num">0</td><td class="num">0</td></tr>
           <tr><td>Naive regex, 6 shared kinds</td><td class="num">67,211</td><td class="num">114,974</td><td class="num">6,103</td></tr>
         </tbody>
@@ -106,11 +106,11 @@
     <div class="wrap two">
       <div>
         <h2>Add it to a Collector</h2>
-        <p class="sub">Build a Collector with the processor using the OpenTelemetry builder (the repo has the builder config), then put <span class="mono">dpdpguard</span> first in each pipeline. It works on log bodies and attributes, span names, events and links, and metric data-point attributes, and adds a <span class="mono">dpdp.redacted</span> attribute to each record it changed, listing how many of each kind it masked.</p>
+        <p class="sub">Build a Collector with the processor using the OpenTelemetry builder (the repo has the builder config), then put <span class="mono">logmask</span> first in each pipeline. It works on log bodies and attributes, span names, events and links, and metric data-point attributes, and adds a <span class="mono">dpdp.redacted</span> attribute to each record it changed, listing how many of each kind it masked.</p>
         <p class="sub">India's DPDP Rules, 2025 name masking and obfuscation among the reasonable security safeguards a company keeps for personal data. Most of the duties apply from May 2027.</p>
       </div>
       <div class="code" id="cfg"><button class="btn ghost sm copy" type="button" id="copyCfg" style="color:#d9dee7;border-color:#394150">Copy</button><span class="k">processors</span>:
-  <span class="k">dpdpguard</span>:
+  <span class="k">logmask</span>:
     <span class="k">mode</span>: <span class="v">mask</span>            <span class="c"># mask | hash | label</span>
     <span class="k">hash_key</span>: <span class="v">${env:DPDP_HASH_KEY}</span>  <span class="c"># hash mode only</span>
     <span class="k">ignore_keys</span>: [<span class="v">awb</span>, <span class="v">order_id</span>]
@@ -120,7 +120,7 @@
   <span class="k">pipelines</span>:
     <span class="k">logs</span>:
       <span class="k">receivers</span>: [<span class="v">otlp</span>]
-      <span class="k">processors</span>: [<span class="v">dpdpguard</span>, <span class="v">batch</span>]
+      <span class="k">processors</span>: [<span class="v">logmask</span>, <span class="v">batch</span>]
       <span class="k">exporters</span>: [<span class="v">otlphttp</span>]</div>
     </div>
   </section>
@@ -128,7 +128,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <span>Built by Atharva Lovekar · MIT licence · <a href="https://github.com/atharvalovekar/dpdp-guard">Source on GitHub</a></span>
+    <span>Built by Atharva Lovekar · MIT licence · <a href="https://github.com/atharvalovekar/logmask">Source on GitHub</a></span>
     <span>Runs in your browser. Sample IDs are made up and belong to no one.</span>
   </div>
 </footer>

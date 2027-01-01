@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/atharvalovekar/dpdp-guard/detect"
+	"github.com/atharvalovekar/logmask/detect"
 )
 
 func aadhaar() string {

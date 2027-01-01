@@ -1,4 +1,4 @@
-# dpdp-guard
+# logmask
 
 An OpenTelemetry Collector processor that removes Indian personal identifiers from logs, traces and metrics before they leave your cluster: Aadhaar numbers and VIDs, PAN, GSTIN, UPI IDs, mobile numbers, card numbers, bank account numbers, voter IDs and email addresses.
 
@@ -8,7 +8,7 @@ Application logs in India routinely carry Aadhaar numbers from KYC calls, UPI ID
 
 The Digital Personal Data Protection Rules, 2025 (notified 13 November 2025) ask data fiduciaries for reasonable security safeguards such as masking and obfuscation, and most duties apply about 18 months after notification, around May 2027 ([Legal500 analysis](https://www.legal500.com/firms/237811-saga-legal/c-india/news-and-developments/the-privacy-timer-starts-now-analysing-the-dpdp-rules-and-its-18-month-countdown)). OpenTelemetry's own redaction tooling and Microsoft Presidio are generic and English-first; neither knows the Verhoeff check digit on an Aadhaar number or the list of UPI handles.
 
-dpdp-guard is a drop-in processor for the Collector, so every service behind it is covered without code changes.
+logmask is a drop-in processor for the Collector, so every service behind it is covered without code changes.
 
 This tool helps with one safeguard. It does not by itself make a system compliant with the DPDP Act, and it is not legal advice.
 
@@ -41,7 +41,7 @@ Each changed log record or span gets a `dpdp.redacted` attribute with counts, su
 
 ```yaml
 processors:
-  dpdpguard:
+  logmask:
     mode: mask                    # mask | hash | label
     hash_key: ${env:DPDP_HASH_KEY}  # required for hash; 16+ bytes
     bare_mobile: true             # also match 10-digit numbers with no +91 or 0
@@ -57,8 +57,8 @@ It walks log bodies (including nested maps and lists), log attributes, span name
 
 ```bash
 go install go.opentelemetry.io/collector/cmd/builder@v0.167.0
-builder --config collector/builder-config.yaml     # builds collector/dist/otelcol-dpdp
-./collector/dist/otelcol-dpdp --config collector/config.yaml
+builder --config collector/builder-config.yaml     # builds collector/dist/otelcol-logmask
+./collector/dist/otelcol-logmask --config collector/config.yaml
 ./scripts/e2e.sh                                   # sends OTLP data with made-up IDs and checks nothing leaks
 ```
 
@@ -70,15 +70,15 @@ All numbers below come from the commands shown, run on Jan 1 2027 on a 4-core In
 
 | | Found | False alarms | Missed |
 |---|---|---|---|
-| dpdp-guard, default settings | 122,186 | 2,631 | 0 |
-| dpdp-guard, `ignore_keys: [awb, order_id]` | 122,186 | 0 | 0 |
+| logmask, default settings | 122,186 | 2,631 | 0 |
+| logmask, `ignore_keys: [awb, order_id]` | 122,186 | 0 | 0 |
 | Naive regex filter, on the 6 types both cover | 67,211 of 73,314 | 114,974 | 6,103 |
 
-On those six shared types, dpdp-guard raised 97.7% fewer false alarms than the naive regexes and missed none. The 2,631 default false alarms are 12-digit courier AWB numbers that pass the Aadhaar checksum by chance (about 1 in 10 random numbers do); naming the field in `ignore_keys` removes them.
+On those six shared types, logmask raised 97.7% fewer false alarms than the naive regexes and missed none. The 2,631 default false alarms are 12-digit courier AWB numbers that pass the Aadhaar checksum by chance (about 1 in 10 random numbers do); naming the field in `ignore_keys` removes them.
 
 Because the test data uses the same formats the detectors know, perfect recall here does not prove perfect recall on real logs. Treat it as a regression test, and check a sample of your own logs before relying on it.
 
-**Throughput** (`go test -bench=BenchmarkLogs -cpu 1` in `processor/dpdpguardprocessor`, output in `bench/throughput.txt`): about 50,000-54,000 log records per second with Go limited to one CPU core (garbage collection included), and about 61,000-63,000 with four cores available, in batches of 1,000 records.
+**Throughput** (`go test -bench=BenchmarkLogs -cpu 1` in `processor/logmaskprocessor`, output in `bench/throughput.txt`): about 50,000-54,000 log records per second with Go limited to one CPU core (garbage collection included), and about 61,000-63,000 with four cores available, in batches of 1,000 records.
 
 **End to end** (`scripts/e2e.sh`, output in `bench/e2e.txt`): a Collector built with this processor received OTLP/HTTP logs and traces carrying a made-up Aadhaar number, PAN, UPI ID and phone number, and none of them reached the exporter; the ignored `awb` field passed through unchanged.
 
@@ -88,7 +88,7 @@ Because the test data uses the same formats the detectors know, perfect recall h
 
 - `detect/` finds identifiers; no dependencies.
 - `redact/` applies mask, hash or label.
-- `processor/dpdpguardprocessor/` is the Collector processor (its own Go module).
+- `processor/logmaskprocessor/` is the Collector processor (its own Go module).
 - `collector/` has the builder manifest and an example pipeline.
 - `synth/`, `cmd/accuracy`, `cmd/fakeid` make test data and measure accuracy.
 

@@ -1,3 +1,3 @@
-module github.com/atharvalovekar/dpdp-guard
+module github.com/atharvalovekar/logmask
 
 go 1.24

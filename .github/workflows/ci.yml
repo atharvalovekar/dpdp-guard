@@ -10,7 +10,7 @@ jobs:
       - name: Core library
         run: go vet ./... && go test -race ./...
       - name: Collector processor
-        working-directory: processor/dpdpguardprocessor
+        working-directory: processor/logmaskprocessor
         run: go vet ./... && go test -race ./...
       - name: Accuracy on synthetic logs
         run: go run ./cmd/accuracy -lines 20000 > accuracy.json && cat accuracy.json

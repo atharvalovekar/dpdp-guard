@@ -1,4 +1,4 @@
-package dpdpguardprocessor
+package logmaskprocessor
 
 import (
 	"context"
@@ -11,8 +11,8 @@ import (
 	"go.opentelemetry.io/collector/pdata/ptrace"
 	"go.opentelemetry.io/collector/processor/processortest"
 
-	"github.com/atharvalovekar/dpdp-guard/detect"
-	"github.com/atharvalovekar/dpdp-guard/synth"
+	"github.com/atharvalovekar/logmask/detect"
+	"github.com/atharvalovekar/logmask/synth"
 )
 
 func aadhaar() string { return "2345 6789 012" + string(detect.VerhoeffDigit("23456789012")) }

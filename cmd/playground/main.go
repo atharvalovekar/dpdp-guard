@@ -10,9 +10,9 @@ import (
 	"strings"
 	"syscall/js"
 
-	"github.com/atharvalovekar/dpdp-guard/detect"
-	"github.com/atharvalovekar/dpdp-guard/redact"
-	"github.com/atharvalovekar/dpdp-guard/synth"
+	"github.com/atharvalovekar/logmask/detect"
+	"github.com/atharvalovekar/logmask/redact"
+	"github.com/atharvalovekar/logmask/synth"
 )
 
 type segment struct {
