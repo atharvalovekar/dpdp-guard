@@ -1,0 +1,40 @@
+# Example pipeline: apps send OTLP here; identifiers are masked before export.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 127.0.0.1:4318
+
+processors:
+  dpdpguard:
+    mode: mask            # mask | hash | label
+    # hash_key: ${env:DPDP_HASH_KEY}   # needed for mode: hash
+    bare_mobile: true
+    ignore_keys: [awb, order_id]
+    summary_attribute: dpdp.redacted
+  batch: {}
+
+exporters:
+  debug:
+    verbosity: detailed
+  # Replace with your backend, for example:
+  # otlphttp:
+  #   endpoint: https://otel.example.com
+
+service:
+  telemetry:
+    logs:
+      level: info
+  pipelines:
+    logs:
+      receivers: [otlp]
+      processors: [dpdpguard, batch]
+      exporters: [debug]
+    traces:
+      receivers: [otlp]
+      processors: [dpdpguard, batch]
+      exporters: [debug]
+    metrics:
+      receivers: [otlp]
+      processors: [dpdpguard, batch]
+      exporters: [debug]

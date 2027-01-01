@@ -1,0 +1,6 @@
+goos: linux
+goarch: amd64
+cpu: Intel(R) Xeon(R) Processor @ 2.10GHz
+BenchmarkLogs-4   	      50	  16102261 ns/op	     62103 records/s	 1323380 B/op	   38573 allocs/op
+BenchmarkLogs-4   	      50	  16492999 ns/op	     60632 records/s	 1332773 B/op	   38583 allocs/op
+BenchmarkLogs-4   	      50	  15906931 ns/op	     62866 records/s	 1337086 B/op	   38587 allocs/op

@@ -1,0 +1,9 @@
+{"partialSuccess":{}}{"partialSuccess":{}}--- exporter output (redacted parts) ---
+Body: Str(kyc verified aadhaar=XXXXXXXX8910 pan=XXXXXX234F vpa=XXXXXX@okaxis)
+-> customer.phone: Str(+91 XXXXX X3210)
+-> awb: Str(959101229221)
+-> dpdp.redacted: Str(aadhaar:1,mobile:1,pan:1,upi:1)
+Name           : GET /users/XXXXXX3210
+-> http.url: Str(/pay?vpa=XXXXXX@okaxis&pan=XXXXXX234F)
+-> dpdp.redacted: Str(mobile:1,pan:1,upi:1)
+E2E PASS: no identifier left the Collector

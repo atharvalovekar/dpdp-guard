@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version: "1.26"}
+      - name: Core library
+        run: go vet ./... && go test -race ./...
+      - name: Collector processor
+        working-directory: processor/dpdpguardprocessor
+        run: go vet ./... && go test -race ./...
+      - name: Accuracy on synthetic logs
+        run: go run ./cmd/accuracy -lines 20000 > accuracy.json && cat accuracy.json
+      - name: Build the Collector and run the end-to-end check
+        run: |
+          go install go.opentelemetry.io/collector/cmd/builder@v0.167.0
+          builder --config collector/builder-config.yaml
+          ./scripts/e2e.sh

@@ -1,0 +1,225 @@
+{
+  "dpdp_guard_by_kind": {
+    "aadhaar": {
+      "TP": 12134,
+      "FP": 2631,
+      "FN": 0,
+      "Precision": 0.8218,
+      "Recall": 1
+    },
+    "aadhaar_vid": {
+      "TP": 12135,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1,
+      "Recall": 1
+    },
+    "bank_account": {
+      "TP": 12319,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1,
+      "Recall": 1
+    },
+    "card": {
+      "TP": 12296,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1,
+      "Recall": 1
+    },
+    "email": {
+      "TP": 12192,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1,
+      "Recall": 1
+    },
+    "gstin": {
+      "TP": 12154,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1,
+      "Recall": 1
+    },
+    "mobile": {
+      "TP": 12103,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1,
+      "Recall": 1
+    },
+    "pan": {
+      "TP": 12331,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1,
+      "Recall": 1
+    },
+    "upi": {
+      "TP": 12258,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1,
+      "Recall": 1
+    },
+    "voter_id": {
+      "TP": 12264,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1,
+      "Recall": 1
+    }
+  },
+  "dpdp_guard_total": {
+    "TP": 122186,
+    "FP": 2631,
+    "FN": 0,
+    "Precision": 0.9789,
+    "Recall": 1
+  },
+  "lines": 100000,
+  "naive_regex_by_kind": {
+    "aadhaar": {
+      "TP": 12134,
+      "FP": 68259,
+      "FN": 0,
+      "Precision": 0.1509,
+      "Recall": 1
+    },
+    "card": {
+      "TP": 12296,
+      "FP": 13456,
+      "FN": 0,
+      "Precision": 0.4775,
+      "Recall": 1
+    },
+    "email": {
+      "TP": 12192,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1,
+      "Recall": 1
+    },
+    "mobile": {
+      "TP": 6000,
+      "FP": 1138,
+      "FN": 6103,
+      "Precision": 0.8406,
+      "Recall": 0.4957
+    },
+    "pan": {
+      "TP": 12331,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1,
+      "Recall": 1
+    },
+    "upi": {
+      "TP": 12258,
+      "FP": 32121,
+      "FN": 0,
+      "Precision": 0.2762,
+      "Recall": 1
+    }
+  },
+  "on_the_six_kinds_both_cover": {
+    "dpdp_guard": {
+      "TP": 73314,
+      "FP": 2631,
+      "FN": 0,
+      "Precision": 0.9654,
+      "Recall": 1
+    },
+    "naive_regex": {
+      "TP": 67211,
+      "FP": 114974,
+      "FN": 6103,
+      "Precision": 0.3689,
+      "Recall": 0.9168
+    }
+  },
+  "planted_identifiers": 122186,
+  "seed": 42,
+  "with_ignore_keys_awb_order_id": {
+    "by_kind": {
+      "aadhaar": {
+        "TP": 12134,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1,
+        "Recall": 1
+      },
+      "aadhaar_vid": {
+        "TP": 12135,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1,
+        "Recall": 1
+      },
+      "bank_account": {
+        "TP": 12319,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1,
+        "Recall": 1
+      },
+      "card": {
+        "TP": 12296,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1,
+        "Recall": 1
+      },
+      "email": {
+        "TP": 12192,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1,
+        "Recall": 1
+      },
+      "gstin": {
+        "TP": 12154,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1,
+        "Recall": 1
+      },
+      "mobile": {
+        "TP": 12103,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1,
+        "Recall": 1
+      },
+      "pan": {
+        "TP": 12331,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1,
+        "Recall": 1
+      },
+      "upi": {
+        "TP": 12258,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1,
+        "Recall": 1
+      },
+      "voter_id": {
+        "TP": 12264,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1,
+        "Recall": 1
+      }
+    },
+    "total": {
+      "TP": 122186,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1,
+      "Recall": 1
+    }
+  }
+}
