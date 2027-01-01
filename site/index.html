@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DPDP Guard: mask Indian personal data in logs</title>
+<meta name="description" content="An OpenTelemetry Collector processor that finds Aadhaar, PAN, GSTIN, UPI, phone, card and bank numbers in logs, traces and metrics and masks them before they leave the server. Try it in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top"><span class="mark" aria-hidden="true"><i></i></span><b data-name>DPDP Guard</b></a>
+    <span class="sp"></span>
+    <nav>
+      <a href="#try">Try it</a>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#results">Results</a>
+      <a class="btn ghost sm" href="https://github.com/atharvalovekar/dpdp-guard">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <div class="eyebrow">OpenTelemetry Collector processor · Go</div>
+      <h1>Personal data stays on the server, <em>not in your logs</em>.</h1>
+      <p class="lead">Aadhaar numbers, PANs, UPI IDs and phone numbers end up in log lines, traces and error messages, and from there in every log tool a company pays for. <span data-name>DPDP Guard</span> sits in the Collector and masks them first, using the real checksums so order IDs and timestamps are left alone.</p>
+      <div class="actions">
+        <a class="btn" href="#try">Try it on sample logs</a>
+        <a class="btn ghost" href="#config">Add it to a Collector</a>
+      </div>
+    </div>
+    <div class="figs" aria-label="Measured results">
+      <div><b>122,186</b><span>made-up IDs planted in 100,000 log lines</span></div>
+      <div><b>0</b><span>missed</span></div>
+      <div><b>0</b><span>false alarms, with courier and order numbers on the ignore list</span></div>
+      <div><b>~50,000</b><span>records a second on one CPU core</span></div>
+      <p class="note">From <span class="mono">bench/</span> in the repo. Every ID on this page is made up by a random generator.</p>
+    </div>
+  </section>
+
+  <section class="wrap play" id="try">
+    <h2>Try it</h2>
+    <p class="sub">This is the same Go code as the processor, compiled to WebAssembly. Edit the logs on the left or load a new sample; nothing you type leaves your browser. Hover a strip of tape to see what it covers.</p>
+
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Mode">
+        <button type="button" data-mode="mask" aria-pressed="true">Mask</button>
+        <button type="button" data-mode="hash" aria-pressed="false">Keyed hash</button>
+        <button type="button" data-mode="label" aria-pressed="false">Label</button>
+      </div>
+      <label class="ctl">Ignore keys <input type="text" id="ignore" value="awb, order_id" spellcheck="false" autocomplete="off"></label>
+      <label class="ctl"><input type="checkbox" id="bare" checked> Bare 10-digit phones</label>
+    </div>
+    <div class="kinds" id="kinds" aria-label="Kinds to find"></div>
+    <div class="panes">
+      <div class="pane">
+        <header><span>Incoming logs</span><span class="sp"></span><button type="button" id="sample">New sample</button></header>
+        <textarea class="log" id="in" spellcheck="false" aria-label="Incoming log lines"></textarea>
+      </div>
+      <div class="pane">
+        <header><span>What the exporter sees</span><span class="sp"></span><button type="button" id="copyOut">Copy</button></header>
+        <div class="log" id="out" aria-live="polite"><div class="loading"><i></i>Loading the detector…</div></div>
+      </div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <h2>How it tells an Aadhaar number from an order ID</h2>
+      <p class="sub">A 12-digit pattern matches every order ID, courier number and timestamp in a busy log. The guard checks what the number itself says before it masks anything.</p>
+      <div class="grid3">
+        <div class="card"><div class="eyebrow">Aadhaar · VID</div><h3>Verhoeff check digit</h3><p>The last digit of an Aadhaar or Virtual ID is a Verhoeff checksum, and the first digit is never 0 or 1. About nine in ten random 12-digit numbers fail.</p></div>
+        <div class="card"><div class="eyebrow">Cards</div><h3>Luhn and group shape</h3><p>Card numbers pass the Luhn check and are written in the usual groups, so a 16-digit trace fragment is not mistaken for one.</p></div>
+        <div class="card"><div class="eyebrow">GSTIN</div><h3>Mod-36 check character</h3><p>The 15th character of a GSTIN is computed from the other 14, and the first two digits are a state code.</p></div>
+        <div class="card"><div class="eyebrow">PAN</div><h3>Holder-type letter</h3><p>The fourth letter says who holds the PAN: P for a person, C for a company and eight more. Any other letter is not a PAN.</p></div>
+        <div class="card"><div class="eyebrow">UPI</div><h3>Known bank handles</h3><p>name@okaxis is a UPI ID; user@localhost is not. Only handles used by banks and UPI apps are masked.</p></div>
+        <div class="card"><div class="eyebrow">Fields you name</div><h3>Ignore keys</h3><p>Courier AWB numbers sometimes pass the Aadhaar check by chance. Values after keys you list, like <span class="mono">awb=</span>, are never touched.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="results">
+    <div class="wrap two">
+      <div>
+        <h2>Measured, not guessed</h2>
+        <p class="sub">100,000 synthetic log lines with look-alikes mixed in: courier numbers, order IDs with wrong check digits, epoch timestamps, hex trace IDs, IFSC codes and SKUs. The naive baseline is the set of regular expressions most teams start with.</p>
+        <p class="sub">The hash mode uses HMAC-SHA256 with your key, so the same customer gets the same token in every log and support can still follow one person's journey without seeing the number.</p>
+      </div>
+      <table>
+        <thead><tr><th>Setting</th><th class="num">Found</th><th class="num">False alarms</th><th class="num">Missed</th></tr></thead>
+        <tbody>
+          <tr><td>DPDP Guard, defaults</td><td class="num">122,186</td><td class="num">2,631</td><td class="num">0</td></tr>
+          <tr><td>With ignore keys <span class="mono">awb, order_id</span></td><td class="num">122,186</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>Naive regex, 6 shared kinds</td><td class="num">67,211</td><td class="num">114,974</td><td class="num">6,103</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="config">
+    <div class="wrap two">
+      <div>
+        <h2>Add it to a Collector</h2>
+        <p class="sub">Build a Collector with the processor using the OpenTelemetry builder (the repo has the builder config), then put <span class="mono">dpdpguard</span> first in each pipeline. It works on log bodies and attributes, span names, events and links, and metric data-point attributes, and adds a <span class="mono">dpdp.redacted</span> attribute to each record it changed, listing how many of each kind it masked.</p>
+        <p class="sub">India's DPDP Rules, 2025 name masking and obfuscation among the reasonable security safeguards a company keeps for personal data. Most of the duties apply from May 2027.</p>
+      </div>
+      <div class="code" id="cfg"><button class="btn ghost sm copy" type="button" id="copyCfg" style="color:#d9dee7;border-color:#394150">Copy</button><span class="k">processors</span>:
+  <span class="k">dpdpguard</span>:
+    <span class="k">mode</span>: <span class="v">mask</span>            <span class="c"># mask | hash | label</span>
+    <span class="k">hash_key</span>: <span class="v">${env:DPDP_HASH_KEY}</span>  <span class="c"># hash mode only</span>
+    <span class="k">ignore_keys</span>: [<span class="v">awb</span>, <span class="v">order_id</span>]
+    <span class="k">bare_mobile</span>: <span class="v">true</span>
+
+<span class="k">service</span>:
+  <span class="k">pipelines</span>:
+    <span class="k">logs</span>:
+      <span class="k">receivers</span>: [<span class="v">otlp</span>]
+      <span class="k">processors</span>: [<span class="v">dpdpguard</span>, <span class="v">batch</span>]
+      <span class="k">exporters</span>: [<span class="v">otlphttp</span>]</div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Built by Atharva Lovekar · MIT licence · <a href="https://github.com/atharvalovekar/dpdp-guard">Source on GitHub</a></span>
+    <span>Runs in your browser. Sample IDs are made up and belong to no one.</span>
+  </div>
+</footer>
+<script src="wasm_exec.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -55,6 +55,10 @@ func (r *Redactor) Redact(s string) Result {
 	return Result{Text: b.String(), Counts: counts}
 }
 
+// Replace returns what Redact puts in place of one match, for callers that
+// want to show each replacement next to the value it hides.
+func (r *Redactor) Replace(m detect.Match) string { return r.replace(m) }
+
 func (r *Redactor) replace(m detect.Match) string {
 	switch r.Mode {
 	case Hash:
