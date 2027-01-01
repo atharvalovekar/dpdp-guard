@@ -78,7 +78,7 @@ On those six shared types, dpdp-guard raised 97.7% fewer false alarms than the n
 
 Because the test data uses the same formats the detectors know, perfect recall here does not prove perfect recall on real logs. Treat it as a regression test, and check a sample of your own logs before relying on it.
 
-**Throughput** (`go test -bench=BenchmarkLogs` in `processor/dpdpguardprocessor`, output in `bench/throughput.txt`): about 61,000-63,000 log records per second on one core, in batches of 1,000 records.
+**Throughput** (`go test -bench=BenchmarkLogs -cpu 1` in `processor/dpdpguardprocessor`, output in `bench/throughput.txt`): about 50,000-54,000 log records per second with Go limited to one CPU core (garbage collection included), and about 61,000-63,000 with four cores available, in batches of 1,000 records.
 
 **End to end** (`scripts/e2e.sh`, output in `bench/e2e.txt`): a Collector built with this processor received OTLP/HTTP logs and traces carrying a made-up Aadhaar number, PAN, UPI ID and phone number, and none of them reached the exporter; the ignored `awb` field passed through unchanged.
 

@@ -1,6 +1,12 @@
+# go test -run xxx -bench BenchmarkLogs -cpu 1 -count 3  (GOMAXPROCS=1: one CPU core, GC included)
 goos: linux
 goarch: amd64
 cpu: Intel(R) Xeon(R) Processor @ 2.10GHz
-BenchmarkLogs-4   	      50	  16102261 ns/op	     62103 records/s	 1323380 B/op	   38573 allocs/op
-BenchmarkLogs-4   	      50	  16492999 ns/op	     60632 records/s	 1332773 B/op	   38583 allocs/op
-BenchmarkLogs-4   	      50	  15906931 ns/op	     62866 records/s	 1337086 B/op	   38587 allocs/op
+BenchmarkLogs 	      75	  18414237 ns/op	     54306 records/s	 1293854 B/op	   38559 allocs/op
+BenchmarkLogs 	      76	  19847376 ns/op	     50385 records/s	 1293859 B/op	   38559 allocs/op
+BenchmarkLogs 	      78	  18597154 ns/op	     53772 records/s	 1293857 B/op	   38559 allocs/op
+
+# go test -run xxx -bench BenchmarkLogs -count 3  (GOMAXPROCS=4; the processor itself runs on one goroutine)
+BenchmarkLogs-4   	      73	  16475151 ns/op	     60698 records/s	 1323692 B/op	   38576 allocs/op
+BenchmarkLogs-4   	      66	  16094080 ns/op	     62135 records/s	 1329484 B/op	   38580 allocs/op
+BenchmarkLogs-4   	      74	  15940964 ns/op	     62732 records/s	 1331780 B/op	   38582 allocs/op
