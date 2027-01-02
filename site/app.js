@@ -68,6 +68,6 @@
       "\nINFO login user=meera.s@example.in phone=+91 98765 43210 note=\"asked for callback\" awb=252919378907";
     render();
   }).catch(err => {
-    outEl.innerHTML = `<div class="loading" style="color:#ff9a8a">Couldn't load the detector in this browser (${esc(String(err.message||err))}).</div>`;
+    outEl.innerHTML = `<div class="loading" style="color:var(--bad)">Couldn't load the detector in this browser (${esc(String(err.message||err))}).</div>`;
   });
 })();
