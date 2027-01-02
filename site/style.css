@@ -6,7 +6,7 @@
   --k-aadhaar:#f0b429;--k-aadhaar_vid:#f7d070;--k-pan:#7fb8ff;--k-gstin:#9aa8ff;
   --k-upi:#c99bff;--k-mobile:#ff9a8a;--k-card:#ff7eb6;--k-email:#7fe0c2;
   --k-bank_account:#ffc38a;--k-voter_id:#b7e07f}
-:root[data-mode=dark]{--tape:#0d0f13;--tape-2:#15181e}
+:root[data-scheme=dark]{--tape:#0d0f13;--tape-2:#15181e}
 .mono{font-family:var(--mono)}
 .eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--acc-ink)}
 .hide{display:none!important}
